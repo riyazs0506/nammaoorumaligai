@@ -1,0 +1,10 @@
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+# Prerendered pages are real files and are served first (no "force").
+# Every other route (account, cart, admin…) falls back to the clean SPA shell.
+[[redirects]]
+  from = "/*"
+  to = "/app-shell.html"
+  status = 200

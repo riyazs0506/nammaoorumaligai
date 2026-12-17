@@ -1,0 +1,3 @@
+# Demo phase: indexing disabled. Replaced at build time by scripts/prerender.mjs.
+User-agent: *
+Disallow: /
