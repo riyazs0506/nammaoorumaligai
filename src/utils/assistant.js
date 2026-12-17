@@ -11,6 +11,7 @@ const CATEGORY_HINTS = [
   { re: /pulse|gram|payaru|kollu|ulundhu|பயறு/i, cat: 'traditional-pulses' },
   { re: /sweet|sugar|jaggery|sakkarai|karupatti|சர்க்கரை|கருப்பட்டி/i, cat: 'traditional-sweeteners' },
   { re: /mannu|clay/i, cat: 'traditional-paruppu' },
+  { re: /rice|arisi|அரிசி|kavuni|samba|segappu|sivappu/i, cat: 'traditional-rice' },
 ]
 
 // a balanced monthly basket, in priority order (slug, preferred variant index, qty per 2 people)

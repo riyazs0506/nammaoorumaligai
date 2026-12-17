@@ -8,7 +8,7 @@ import { stockPhotos } from '../../data/stockPhotos.js'
 import { organizationLd } from '../../utils/structuredData.js'
 
 const VALUES = [
-  { title: 'A small, honest range', ta: 'சிறிய, நேர்மையான தேர்வு', body: 'Seven traditional collections — nothing else. Every product earns its place on a Tamil kitchen shelf.' },
+  { title: 'A small, honest range', ta: 'சிறிய, நேர்மையான தேர்வு', body: 'Eight traditional collections — nothing else. Every product earns its place on a Tamil kitchen shelf.' },
   { title: 'Clear labels', ta: 'தெளிவான லேபிள்கள்', body: 'Cooking and external-use turmerics are separated and marked on every pack and page.' },
   { title: 'Names you know', ta: 'பழக்கமான பெயர்கள்', body: 'Thuvaram paruppu, samai, nallennai, karupatti — search in English, Tamil or Tanglish.' },
 ]

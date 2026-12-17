@@ -19,7 +19,7 @@ import { track, EVENTS } from '../../utils/analytics.js'
 const HIGHLIGHTS = [
   { icon: Sun, title: 'Erode Turmeric', ta: 'ஈரோடு மஞ்சள்', body: 'Cooking, special, bathing and Kasturi turmeric from Erode — clearly labelled for kitchen or external use.' },
   { icon: Droplets, title: 'Cold-Pressed Oils', ta: 'மரச்செக்கு எண்ணெய்', body: 'Groundnut, coconut and gingelly oils, presented in the marachekku tradition.' },
-  { icon: Wheat, title: 'Traditional Grains', ta: 'பாரம்பரிய தானியங்கள்', body: 'Seven millets, dals and whole pulses for everyday Tamil Nadu cooking.' },
+  { icon: Wheat, title: 'Traditional Grains', ta: 'பாரம்பரிய தானியங்கள்', body: 'Traditional rice, seven millets, dals and whole pulses for everyday Tamil Nadu cooking.' },
   { icon: PackageCheck, title: 'Careful Packing', ta: 'கவனமான பொதியிடல்', body: 'Resealable pouches, glass bottles and jars. Free shipping above ₹799 (demo rule).' },
 ]
 
@@ -52,12 +52,17 @@ export function CategoriesSection() {
   // signature collection first (2×2 tile), the rest fill around it; last two go wide
   const sorted = [...categories].sort((a, b) => (b.signature ? 1 : 0) - (a.signature ? 1 : 0) || a.order - b.order)
   const count = (slug) => products.filter((p) => p.category === slug).length
+  // lg (4 cols): signature 2×2 + 4 cards fill two rows; widen enough of the rest to close the last row.
+  // sm (2 cols): an odd card left over spans the full row.
+  const rest = Math.max(0, sorted.length - 5)
+  const wide = Math.min(rest, (4 - (rest % 4)) % 4)
+  const smOdd = (sorted.length - 1) % 2 === 1
   return (
     <section aria-labelledby="cat-title" className="container-x py-24 md:py-32">
-      <SectionHeading eyebrow="Seven traditional collections" title={<span id="cat-title">{t('home.categories')}</span>} titleTa="வகைகள் வாரியாக வாங்குங்கள்" action={<Button to="/shop" variant="outline">{t('common.viewAll')} <ArrowRight className="h-4 w-4" /></Button>} />
+      <SectionHeading eyebrow="Eight traditional collections" title={<span id="cat-title">{t('home.categories')}</span>} titleTa="வகைகள் வாரியாக வாங்குங்கள்" action={<Button to="/shop" variant="outline">{t('common.viewAll')} <ArrowRight className="h-4 w-4" /></Button>} />
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {sorted.map((c, i) => (
-          <div key={c.id} data-reveal style={{ '--reveal-delay': `${i * 60}ms` }} className={cn(c.signature && 'sm:col-span-2 lg:row-span-2', !c.signature && i >= 5 && 'lg:col-span-2')}>
+          <div key={c.id} data-reveal style={{ '--reveal-delay': `${i * 60}ms` }} className={cn(c.signature && 'sm:col-span-2 lg:row-span-2', !c.signature && i >= 5 && i - 5 < wide && 'lg:col-span-2', smOdd && i === sorted.length - 1 && 'sm:col-span-2', smOdd && i === sorted.length - 1 && !(i >= 5 && i - 5 < wide) && 'lg:col-span-1')}>
             <CategoryCard category={c} count={count(c.slug)} large={c.signature} className="h-full" />
           </div>
         ))}
@@ -282,7 +287,7 @@ export function BrandStory() {
           <p className="tamil mt-2 text-lg text-earth" lang="ta">நம்ம ஊரு மளிகை — நம்ம ஊரு சுவை</p>
           <div className="mt-6 space-y-4 text-lg leading-relaxed text-ink/75">
             <p>Namma Ooru Maligai means “our town’s grocery store”. We want buying dal, millets, oil and turmeric online to feel like a visit to the maligai down the street — familiar names, honest packs and a shopkeeper who knows what goes into sambar.</p>
-            <p>Our range is deliberately small: seven traditional collections, chosen for everyday Tamil Nadu cooking.</p>
+            <p>Our range is deliberately small: eight traditional collections, chosen for everyday Tamil Nadu cooking.</p>
           </div>
           <Button to="/about-us" variant="primary" size="lg" className="mt-8">Explore Our Story <ArrowRight className="h-4 w-4" /></Button>
         </div>

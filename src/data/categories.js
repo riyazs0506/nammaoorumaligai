@@ -109,6 +109,20 @@ export const categories = [
     theme: { bg: '#E9CFBF', accent: '#B66A50', ink: '#3A2016' },
     order: 7,
   },
+  {
+    id: 'cat-rice',
+    slug: 'traditional-rice',
+    name: 'Traditional Rice',
+    nameTa: 'பாரம்பரிய அரிசி',
+    tagline: 'Heritage Grains of Tamil Nadu',
+    description:
+      'Red rice (segappu arisi), black rice (karuppu kavuni) and Mappillai Samba — traditional Tamil Nadu rice varieties for kanji, kuzhambu sadam, puttu and festive sweets.',
+    seoTitle: 'Traditional Rice Online — Red Rice, Black Rice (Karuppu Kavuni) & Mappillai Samba',
+    metaDescription:
+      'Buy red rice (segappu arisi), black rice (karuppu kavuni arisi) and Mappillai Samba rice online in 1 kg packs at Namma Ooru Maligai.',
+    theme: { bg: '#EAD6C8', accent: '#C0573F', ink: '#3A1E18' },
+    order: 8,
+  },
 ]
 
 /** generated composite (packs + bowl) and stock photo bases */

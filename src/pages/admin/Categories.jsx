@@ -9,7 +9,7 @@ import { AdminHeader, Table } from '../../components/admin/AdminUI.jsx'
 import { useProductStore } from '../../stores/productStore.js'
 import { categoryPhoto } from '../../data/categories.js'
 
-/** The seven collections are fixed by the business scope; admins edit copy and order. */
+/** The collections are fixed by the business scope; admins edit copy and order. */
 export default function Categories() {
   const categories = useProductStore((s) => s.categories)
   const products = useProductStore((s) => s.products)
@@ -17,7 +17,7 @@ export default function Categories() {
   const [edit, setEdit] = useState(null)
   return (
     <div>
-      <AdminHeader title="Categories" desc="The seven collections are fixed by the store’s scope — edit their names, copy, SEO text and order." />
+      <AdminHeader title="Categories" desc="The collections are fixed by the store’s scope — edit their names, copy, SEO text and order." />
       <Table caption="Categories" rows={[...categories].sort((a, b) => a.order - b.order)} columns={[
         { key: 'name', label: 'Category', render: (c) => <span className="flex items-center gap-3"><span className="h-10 w-14 overflow-hidden rounded-lg bg-paper"><Picture base={categoryPhoto(c)} widths={[400]} sizes="56px" alt="" /></span><span><span className="block font-semibold text-deep">{c.name}</span><span className="text-xs text-muted">{c.nameTa}</span></span></span> },
         { key: 'slug', label: 'URL', render: (c) => <span className="font-mono text-xs">/categories/{c.slug}</span> },

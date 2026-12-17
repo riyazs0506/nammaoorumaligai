@@ -30,6 +30,8 @@ const oilStorage =
   'Store tightly capped, away from direct sunlight and heat. Natural sediment may settle at the bottom — this is normal for unrefined oils.'
 const powderStorage =
   'Keep the pouch sealed or transfer to a dry, airtight container. Avoid moisture and use a dry spoon.'
+const riceStorage =
+  'Store in a clean, airtight container in a cool, dry place. Unpolished rice keeps best away from heat and moisture — use within the date shown on the pack.'
 const sweetStorage =
   'Store in an airtight container in a cool, dry place. Natural sweeteners can absorb moisture — keep the lid closed.'
 
@@ -347,6 +349,49 @@ export const products = [
     featured: true, bestseller: true, popularity: 83,
     related: ['toor-dal', 'erode-special-turmeric', 'cold-pressed-gingelly-oil'],
     visual: { pack: 'pouch', grain: 'split', c1: '#C99A52', c2: '#A0603F', label: '#B66A50', clay: true },
+  }),
+  // ───────────── Traditional rice ─────────────
+  make({
+    id: 'p-red-rice', slug: 'red-rice', name: 'Red Rice (Segappu Arisi)', nameTa: 'சிவப்பு அரிசி', category: 'traditional-rice',
+    short: 'Unpolished red rice for kanji, kuzhambu sadam and puttu.',
+    description: 'Segappu arisi — red rice with its natural bran layer left on, giving it a russet colour, a nutty bite and a heartier texture than white rice. Cook it for everyday meals with kuzhambu, or slow-simmer into kanji and puttu. Packed in a resealable kraft pouch.',
+    variants: [v('NOM-REDRICE-1K', '1 kg', 1000, 'g', 110, 125, 48), v('NOM-REDRICE-2K', '2 kg', 2000, 'g', 210, 240, 26)],
+    ingredients: '100% unpolished red rice (segappu arisi).',
+    usage: 'Rinse 2–3 times and soak 4–6 hours. Pressure-cook 1 cup rice with 3 cups water for 5–6 whistles, or open-pot cook and drain like traditional rice.',
+    storage: riceStorage,
+    tags: ['rice', 'arisi', 'red rice', 'segappu arisi', 'kanji', 'unpolished rice'],
+    keywords: ['segappu arisi', 'segapu arisi', 'sigappu arisi', 'sivappu arisi', 'sivapu arisi', 'red rice', 'matta', 'kaivarai'],
+    featured: true, popularity: 74,
+    related: ['mappillai-samba-rice', 'black-rice', 'toor-dal'],
+    visual: { pack: 'pouch', grain: 'rice', c1: '#A8463A', c2: '#86352B', label: '#3A1E18' },
+  }),
+  make({
+    id: 'p-black-rice', slug: 'black-rice', name: 'Black Rice (Karuppu Kavuni)', nameTa: 'கருப்பு கவுனி அரிசி', category: 'traditional-rice',
+    short: 'Deep purple-black kavuni rice for Chettinad-style kavuni arisi and kanji.',
+    description: 'Karuppu kavuni is the black rice of Chettinad kitchens. Its grains cook to a deep purple-black with a gently nutty flavour, and it is best known in kavuni arisi — the festive sweet made with coconut and sugar. It also works as a savoury rice or kanji. Packed in a resealable kraft pouch.',
+    variants: [v('NOM-BLKRICE-500', '500 g', 500, 'g', 140, 160, 34), v('NOM-BLKRICE-1K', '1 kg', 1000, 'g', 270, 300, 18)],
+    ingredients: '100% unpolished black rice (karuppu kavuni).',
+    usage: 'Rinse and soak 6–8 hours or overnight. Pressure-cook 1 cup rice with 3–3½ cups water for 6–7 whistles until soft. The soaking water turns purple — this is natural colour from the grain.',
+    storage: riceStorage,
+    tags: ['rice', 'arisi', 'black rice', 'kavuni', 'karuppu kavuni', 'chettinad', 'unpolished rice'],
+    keywords: ['karuppu kavuni', 'kavuni arisi', 'kavuni', 'karuppu arisi', 'black rice', 'forbidden rice', 'purple rice'],
+    featured: true, bestseller: true, popularity: 80,
+    related: ['red-rice', 'mappillai-samba-rice', 'nattu-sakkarai'],
+    visual: { pack: 'pouch', grain: 'rice', c1: '#2C2230', c2: '#4A3550', label: '#3A1E18', dark: true },
+  }),
+  make({
+    id: 'p-mappillai-samba-rice', slug: 'mappillai-samba-rice', name: 'Mappillai Samba Rice', nameTa: 'மாப்பிள்ளை சம்பா அரிசி', category: 'traditional-rice',
+    short: 'Traditional red Mappillai Samba for kanji, idli, dosa and everyday meals.',
+    description: 'Mappillai Samba is one of Tamil Nadu’s best-known traditional rice varieties — a deep red, unpolished grain with a firm, satisfying texture. Families cook it as everyday rice, grind it into idli and dosa batter, or make a comforting kanji. Packed in a resealable kraft pouch.',
+    variants: [v('NOM-MAPSAMBA-1K', '1 kg', 1000, 'g', 120, 135, 40), v('NOM-MAPSAMBA-2K', '2 kg', 2000, 'g', 230, 260, 22)],
+    ingredients: '100% unpolished Mappillai Samba rice.',
+    usage: 'Rinse 2–3 times and soak 6–8 hours. Pressure-cook 1 cup rice with 3–3½ cups water for 6–7 whistles. For idli or dosa batter, soak with urad dal as you would regular idli rice.',
+    storage: riceStorage,
+    tags: ['rice', 'arisi', 'mappillai samba', 'traditional rice', 'red rice', 'unpolished rice'],
+    keywords: ['mappillai samba', 'mapillai samba', 'mapilai samba', 'mappilai samba', 'maappillai samba', 'samba arisi', 'mappillai samba arisi'],
+    popularity: 72,
+    related: ['red-rice', 'black-rice', 'urad-dal'],
+    visual: { pack: 'pouch', grain: 'rice', c1: '#8E3A2F', c2: '#6E2B22', label: '#3A1E18' },
   }),
 ]
 

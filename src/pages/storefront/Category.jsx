@@ -53,6 +53,14 @@ const GUIDES = {
     guide: ['Nattu Sakkarai (country sugar) dissolves easily in coffee, tea and payasam. Karupatti (palm jaggery) has a deep, smoky sweetness that is loved in karupatti coffee and traditional sweets.'],
     faqs: [{ q: 'How do I stop jaggery from getting sticky?', a: 'Keep it in an airtight jar and always use a dry spoon. Natural sweeteners absorb moisture from the air.' }],
   },
+  'traditional-rice': {
+    guide: ['Traditional rice is unpolished, so it keeps its bran layer and needs a little more time than white rice. Soak red rice (segappu arisi) for 4–6 hours and black rice (karuppu kavuni) or Mappillai Samba for 6–8 hours, then pressure-cook with about 3 cups of water per cup.', 'Start with a 1 kg pack of red rice or Mappillai Samba for everyday meals; karuppu kavuni is a favourite for festive kavuni arisi.'],
+    faqs: [
+      { q: 'Is segappu arisi the same as red rice?', a: 'Yes — segappu (or sivappu) arisi is the Tamil name for red rice. Mappillai Samba is a specific traditional red rice variety.' },
+      { q: 'Why does black rice turn the water purple?', a: 'The colour comes naturally from the outer layer of the grain. It is normal and does not mean the rice is dyed.' },
+      { q: 'Do I need to soak traditional rice?', a: 'Soaking is recommended. It shortens cooking time and gives a softer texture to unpolished rice.' },
+    ],
+  },
   'traditional-paruppu': {
     guide: ['Mannukattina Paruppu is toor dal presented in the traditional clay-coated style. Rinse it two or three times in water until the water runs clear, then cook as you would regular toor dal.'],
     faqs: [{ q: 'Do I need to wash Mannukattina Paruppu?', a: 'Yes — rinse it well until the water runs clear before cooking.' }],

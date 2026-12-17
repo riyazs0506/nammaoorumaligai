@@ -73,7 +73,7 @@ Admins can add, edit and disable coupons in **Admin → Coupons**.
 
 **Storefront**
 - *Living Harvest* hero: six scenes, GSAP timelines, a particle canvas, 7-second autoplay, pause/play and prev/next controls. Autoplay pauses on hover, focus, a hidden tab or when off-screen. Reduced motion and mobile get static fallbacks.
-- Seven collections (Dal Varieties, Traditional Pulses, Millets, Cold-Pressed Oils, Erode Turmeric, Traditional Sweeteners, Traditional Paruppu), 25 products with size variants, 6 combos, 6 recipes and 6 journal articles.
+- Eight collections (Dal Varieties, Traditional Pulses, Millets, Cold-Pressed Oils, Erode Turmeric, Traditional Sweeteners, Traditional Paruppu, Traditional Rice), 28 products with size variants, 6 combos, 6 recipes and 6 journal articles.
 - Search across English, Tamil and Tanglish names (e.g. `manjal`, `பருப்பு`, `kambu`), with suggestions, recent searches and Tamil voice search where the browser supports it.
 - Filters for category, price, size, stock and sort, all kept in the URL. Quick view, wishlist, a cart drawer with a fly-to-cart animation, a free-shipping meter and coupons.
 - **Build Your Box:** box sizes of 6, 10 or 15 items, with tiered savings.
@@ -97,7 +97,7 @@ Charts are single-series, in the brand green, with tooltips. Every figure also a
 
 ## SEO
 
-- Each public route is **prerendered at build time** (57 routes). The static HTML contains the real `<h1>`, copy, prices, `<title>`, meta description, canonical, Open Graph/Twitter tags and JSON-LD, so crawlers do not need to run JavaScript. The client then *hydrates* the HTML instead of re-rendering it.
+- Each public route is **prerendered at build time** (61 routes). The static HTML contains the real `<h1>`, copy, prices, `<title>`, meta description, canonical, Open Graph/Twitter tags and JSON-LD, so crawlers do not need to run JavaScript. The client then *hydrates* the HTML instead of re-rendering it.
 - JSON-LD: Organization, WebSite, BreadcrumbList, Product/Offer (no ratings: the sample reviews are never put into structured data), Recipe, Article and FAQPage.
 - `dist/sitemap.xml` lists the public, indexable routes only. `dist/robots.txt` disallows everything while indexing is off. Once indexing is on, it disallows cart, checkout, account, admin, search and login, and points to the sitemap.
 - The homepage H1 is "Traditional Groceries from Tamil Nadu — Namma Ooru Maligai". Hero scene headlines are H2.
@@ -151,7 +151,7 @@ scripts/                 prerender.mjs, generate-assets.mjs, fetch-stock.mjs
 
 ## Content guardrails
 
-- The scope is limited to the seven grocery collections. There are no sweets, snacks, pickles or unrelated products.
+- The scope is limited to the eight grocery collections. There are no sweets, snacks, pickles or unrelated products.
 - Product reviews and testimonials are labelled **sample content** and never appear in structured data.
 - The product passport, sourcing stories and production imagery are **illustrative** and labelled as such.
 - No health or medical claims. Turmeric marked for external use carries an "external use only" notice.

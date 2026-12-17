@@ -99,7 +99,16 @@ export const useProductStore = create(
 
       reset: () => set(initial()),
     }),
-    persistOptions('catalog')
+    persistOptions('catalog', {
+      // v2 added the Traditional Rice collection. Saved catalogues keep their
+      // edits; seed categories/products they don't have yet are appended.
+      version: 2,
+      migrate: (state, version) => {
+        if (!state || version >= 2) return state
+        const add = (saved = [], seed) => [...saved, ...seed.filter((x) => !saved.some((y) => y.id === x.id))]
+        return { ...state, categories: add(state.categories, clone(baseCategories)), products: add(state.products, clone(baseProducts)) }
+      },
+    })
   )
 )
 

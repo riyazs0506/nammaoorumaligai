@@ -125,6 +125,11 @@ function grain(type, x, y, r, rand, c1, c2, extra = {}) {
       const w = 10 * r, h = 6.5 * r
       return `<g transform="translate(${x} ${y}) rotate(${rot})"><ellipse rx="${w}" ry="${h}" fill="${col}"/><ellipse rx="${w}" ry="${h}" fill="url(#gloss)"/><ellipse cx="${-w * 0.3}" cy="${-h * 0.35}" rx="${w * 0.35}" ry="${h * 0.2}" fill="#fff" opacity=".35"/>${extra.dark ? `<rect x="${-w * 0.35}" y="${h * 0.1}" width="${w * 0.5}" height="${1.6 * r}" rx="${0.8 * r}" fill="#EDE6D6" opacity=".8"/>` : ''}</g>`
     }
+    case 'rice': {
+      // long, slim unpolished grain with a faint bran groove
+      const w = 11 * r, h = 3.6 * r
+      return `<g transform="translate(${x} ${y}) rotate(${rot})"><ellipse rx="${w}" ry="${h}" fill="${col}"/><ellipse rx="${w}" ry="${h}" fill="url(#gloss)"/><path d="M${-w * 0.75} 0 Q0 ${h * 0.35} ${w * 0.75} 0" stroke="${shade(c2, -0.1)}" stroke-width="${0.7 * r}" fill="none" opacity=".45"/><ellipse cx="${-w * 0.25}" cy="${-h * 0.4}" rx="${w * 0.45}" ry="${h * 0.22}" fill="#fff" opacity="${extra.dark ? 0.18 : 0.3}"/></g>`
+    }
     case 'millet': {
       const rr = 3.6 * r
       return `<g transform="translate(${x} ${y})"><circle r="${rr}" fill="${col}"/><circle cx="${-rr * 0.3}" cy="${-rr * 0.35}" r="${rr * 0.35}" fill="#fff" opacity=".35"/><circle r="${rr}" fill="none" stroke="${c2}" stroke-width="${0.5 * r}" opacity=".5"/></g>`
@@ -183,7 +188,7 @@ function pouch(p, rand) {
     ? grainField('crystal', 160, 300, 100, 50, 90, rand, v.c1, v.c2, 1.1)
     : v.grain === 'block'
       ? `${grain('block', 118, 290, 1, rand, v.c1, v.c2)}${grain('block', 200, 300, 0.9, rand, v.c1, v.c2)}${grain('block', 160, 318, 1, rand, v.c1, v.c2)}`
-      : grainField(v.grain, 160, 300, 100, 48, v.grain === 'millet' ? 260 : 70, rand, v.c1, v.c2, v.grain === 'millet' ? 1.2 : 1.05, { clay: v.clay, dark: v.c1 === '#2E2925' })
+      : grainField(v.grain, 160, 300, 100, 48, v.grain === 'millet' ? 260 : v.grain === 'rice' ? 130 : 70, rand, v.c1, v.c2, v.grain === 'millet' ? 1.2 : 1.05, { clay: v.clay, dark: v.dark || v.c1 === '#2E2925' })
   const body = `M28 60 C22 180 20 300 28 404 C32 432 64 446 160 446 C256 446 288 432 292 404 C300 300 298 180 292 60 Z`
   let zig = 'M24 28'
   for (let i = 0; i <= 34; i++) zig += ` L${24 + i * 8} ${i % 2 ? 22 : 28}`
@@ -308,9 +313,9 @@ function bowl(cx, cy, r, p, rand, material = 'wood') {
     content = `<ellipse cx="${cx}" cy="${cy}" rx="${irx}" ry="${iry}" fill="${shade(v.c1, -0.05)}"/>${grain('block', cx - r * 0.35, cy - r * 0.12, r / 55, rand, v.c1, v.c2)}${grain('block', cx + r * 0.35, cy - r * 0.1, r / 60, rand, v.c1, v.c2)}${grain('block', cx, cy - r * 0.32, r / 52, rand, v.c1, v.c2)}`
   } else {
     const sc = v.grain === 'millet' ? r / 140 : r / 120
-    const n = v.grain === 'millet' ? 700 : v.grain === 'crystal' ? 380 : 190
+    const n = v.grain === 'millet' ? 700 : v.grain === 'crystal' ? 380 : v.grain === 'rice' ? 320 : 190
     content = `<ellipse cx="${cx}" cy="${cy}" rx="${irx}" ry="${iry}" fill="${shade(v.c2, -0.12)}"/><path d="M${cx - irx} ${cy} C${cx - irx * 0.6} ${cy - r * 0.5} ${cx + irx * 0.6} ${cy - r * 0.5} ${cx + irx} ${cy} Z" fill="${v.c2}"/>` +
-      grainField(v.grain, cx, cy - r * 0.12, irx * 0.92, r * 0.3, n, rand, v.c1, v.c2, sc, { clay: v.clay, dark: v.c1 === '#2E2925' })
+      grainField(v.grain, cx, cy - r * 0.12, irx * 0.92, r * 0.3, n, rand, v.c1, v.c2, sc, { clay: v.clay, dark: v.dark || v.c1 === '#2E2925' })
   }
   return `<defs><linearGradient id="${bg}" x1="0" x2="1"><stop offset="0" stop-color="${mat[1]}"/><stop offset=".35" stop-color="${mat[0]}"/><stop offset=".6" stop-color="${shade(mat[0], 0.06)}"/><stop offset="1" stop-color="${mat[1]}"/></linearGradient></defs>
   <ellipse cx="${cx}" cy="${cy + r * 0.78}" rx="${r * 0.95}" ry="${r * 0.16}" fill="#2B2116" opacity=".22" filter="url(#blur)"/>
@@ -328,7 +333,7 @@ function scatter(p, rand, x0, y0, x1, y1, n, s = 1) {
   if (v.grain === 'block') return `${grain('block', x0 + 40, y1 - 30, 0.9 * s, rand, v.c1, v.c2)}${grain('block', x1 - 50, y1 - 20, 0.7 * s, rand, v.c1, v.c2)}`
   const items = Array.from({ length: n }, () => [x0 + rand() * (x1 - x0), y0 + rand() * (y1 - y0)]).sort((a, b) => a[1] - b[1])
   const sc = (v.grain === 'millet' ? 1.6 : 1.3) * s
-  return items.map(([x, y]) => grain(v.grain, x, y, sc, rand, v.c1, v.c2, { clay: v.clay, dark: v.c1 === '#2E2925' })).join('')
+  return items.map(([x, y]) => grain(v.grain, x, y, sc, rand, v.c1, v.c2, { clay: v.clay, dark: v.dark || v.c1 === '#2E2925' })).join('')
 }
 
 function seeds(kind, rand, x0, y0, x1, y1, n, s = 1) {

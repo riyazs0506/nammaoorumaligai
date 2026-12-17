@@ -18,7 +18,7 @@ export default function Shop() {
         path="/shop"
         breadcrumbs={crumbs}
       />
-      <PageHeader crumbs={crumbs} eyebrow="The whole maligai" title="Shop All Products" titleTa="அனைத்துப் பொருட்களும்" intro="Seven traditional collections for everyday Tamil Nadu cooking. Filter by category, price, pack size or availability." />
+      <PageHeader crumbs={crumbs} eyebrow="The whole maligai" title="Shop All Products" titleTa="அனைத்துப் பொருட்களும்" intro="Eight traditional collections for everyday Tamil Nadu cooking. Filter by category, price, pack size or availability." />
       {banners.length > 0 && (
         <ul className="container-x mt-8 grid gap-3 md:grid-cols-3" aria-label="Offers">
           {banners.map((b) => (
