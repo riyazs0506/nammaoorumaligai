@@ -1,0 +1,19 @@
+// Cloudflare Workers — static assets only (no Worker script).
+// `npm run build` produces dist/ with every public route prerendered as
+// dist/<route>/index.html. Committing this file stops `wrangler deploy` from
+// auto-configuring the project (which injects @cloudflare/vite-plugin and
+// breaks the SSR prerender step).
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "nammaoorumaligai",
+  "compatibility_date": "2026-12-10",
+  "assets": {
+    "directory": "./dist",
+    // /shop serves dist/shop/index.html; /shop/ redirects to /shop (matches canonicals)
+    "html_handling": "drop-trailing-slash",
+    // unknown paths (cart, checkout, account, admin…) get index.html; the app then
+    // renders the right page client-side (see the inline script in index.html)
+    "not_found_handling": "single-page-application"
+  },
+  "observability": { "enabled": true }
+}

@@ -106,7 +106,8 @@ Charts are single-series, in the brand green, with tooltips. Every figure also a
 
 The output is static (`dist/`). Prerendered pages are real files; every other path falls back to `dist/app-shell.html`, a clean SPA shell with `noindex`.
 
-- **Netlify:** `netlify.toml` (build `npm run build`, publish `dist`, `/*` → `/app-shell.html` with status 200). `public/_redirects` holds the same rule.
+- **Cloudflare Workers (static assets):** `wrangler.jsonc` is committed. Use build command `npm run build` and deploy command `npx wrangler deploy`. Wrangler uploads `dist/` as-is, with no Worker script. Without this file, `wrangler deploy` auto-configures the project, injects `@cloudflare/vite-plugin` and breaks the prerender step (`Cannot find module dist-ssr/entry-server.js`). Unknown paths fall back to `index.html` (`single-page-application`). An inline script in `index.html` clears that homepage markup before first paint, so `/cart` or `/admin` never flash the homepage. Set `VITE_SITE_URL` (and later `VITE_ENABLE_INDEXING`) as **build** environment variables in the Cloudflare dashboard.
+- **Netlify:** `netlify.toml` (build `npm run build`, publish `dist`, `/*` → `/app-shell.html` with status 200).
 - **Vercel:** `vercel.json` (`cleanUrls`, a rewrite to `/app-shell.html`; existing files are served first).
 - **Any static host:** serve `dist/`, map `/<route>` to `/<route>/index.html` where it exists, otherwise to `/app-shell.html`. `dist/404.html` is a static not-found page for hosts that use one.
 
